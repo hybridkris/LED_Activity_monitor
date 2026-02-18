@@ -1,0 +1,15 @@
+[Unit]
+Description=LED Activity Monitor - CPU-driven fan LED colors via OpenRGB
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/led-monitor/led_monitor.py
+WorkingDirectory=/opt/led-monitor
+Restart=on-failure
+RestartSec=10
+User=YOUR_USERNAME
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
