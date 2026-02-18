@@ -55,11 +55,11 @@ def connect_to_openrgb() -> Optional[OpenRGBClient]:
             port=OPENRGB_PORT,
             name=CLIENT_NAME,
         )
-        devices = client.get_devices_by_type(DeviceType.COOLER)
+        devices = client.get_devices_by_type(DeviceType.MOTHERBOARD)
         if not devices:
-            logger.warning("Connected to OpenRGB but no cooler/fan devices found.")
+            logger.warning("Connected to OpenRGB but no motherboard devices found.")
         else:
-            logger.info("Connected to OpenRGB. Found %d cooler device(s):", len(devices))
+            logger.info("Connected to OpenRGB. Found %d motherboard device(s):", len(devices))
             for dev in devices:
                 logger.info("  - %s (%d LEDs)", dev.name, len(dev.colors))
         return client
@@ -117,9 +117,9 @@ def main() -> None:
         cpu = psutil.cpu_percent(interval=None)
         color = cpu_to_color(cpu)
 
-        # ── Apply to cooler devices ──────────────────────────────────────
+        # ── Apply to motherboard RGB headers ─────────────────────────────
         try:
-            devices = client.get_devices_by_type(DeviceType.COOLER)
+            devices = client.get_devices_by_type(DeviceType.MOTHERBOARD)
             for device in devices:
                 device.set_color(color)
             logger.info(
